@@ -5,44 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page Not Found - SwimSight</title>
   <meta name="description" content="Page not found for the SwimSight website.">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <script>
     (function () {
+      function detectVariant(raw) {
+        var lang = (raw || "en").toLowerCase();
+        if (lang.indexOf("zh") !== 0) return "en";
+        if (lang.indexOf("hant") !== -1 || lang.indexOf("tw") !== -1 || lang.indexOf("hk") !== -1 || lang.indexOf("mo") !== -1) {
+          return "zh-hant";
+        }
+        return "zh";
+      }
       var language = "en";
       try {
         var saved = localStorage.getItem("swimsight-language");
-        if (saved === "en" || saved === "zh") {
+        if (saved === "en" || saved === "zh" || saved === "zh-hant") {
           language = saved;
         } else {
-          var browserLanguage = (navigator.language || "en").toLowerCase();
-          language = browserLanguage.indexOf("zh") === 0 ? "zh" : "en";
+          language = detectVariant(navigator.language || "en");
         }
       } catch (error) {
-        var fallbackLanguage = (navigator.language || "en").toLowerCase();
-        language = fallbackLanguage.indexOf("zh") === 0 ? "zh" : "en";
+        language = detectVariant(navigator.language || "en");
       }
       document.documentElement.setAttribute("data-language", language);
-      document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+      document.documentElement.lang = language === "zh-hant" ? "zh-Hant" : language === "zh" ? "zh-CN" : "en";
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./script.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/script.js"></script>
 </head>
 <body>
   <main class="page">
     <div class="page-topbar">
-      <a class="brand-link" href="./index.html" aria-label="SwimSight home">
+      <a class="brand-link" href="/index.html" aria-label="SwimSight home">
         <span class="brand-mark" aria-hidden="true">
-          <svg class="app-icon" width="28" height="28" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-            <rect width="40" height="40" rx="9" fill="#6b9b7e"></rect>
-            <circle cx="20" cy="20" r="12.5" fill="none" stroke="#f0ece0" stroke-width="2.6" opacity="0.32"></circle>
-            <path d="M21.1 7.55 A12.5 12.5 0 1 1 7.93 23.24" fill="none" stroke="#f0ece0" stroke-width="2.6" stroke-linecap="round"></path>
-            <path d="M13.5 18.2 q3.2 -2.6 6.5 0 t6.5 0" fill="none" stroke="#f0ece0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M13.5 21.8 q3.2 -2.6 6.5 0 t6.5 0" fill="none" stroke="#f0ece0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <svg class="app-icon" width="28" height="28" viewBox="0 0 100 100" role="img" aria-hidden="true">
+            <defs>
+              <radialGradient id="ss-bg" cx="52%" cy="46%" r="68%">
+                <stop offset="0%" stop-color="#21476C"></stop>
+                <stop offset="55%" stop-color="#153558"></stop>
+                <stop offset="100%" stop-color="#0C2645"></stop>
+              </radialGradient>
+              <linearGradient id="ss-fg" x1="0" y1="27%" x2="0" y2="76%">
+                <stop offset="0%" stop-color="#BCE0F2"></stop>
+                <stop offset="52%" stop-color="#96C7E0"></stop>
+                <stop offset="100%" stop-color="#76AFD1"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22.5" fill="url(#ss-bg)"></rect>
+            <path fill="url(#ss-fg)" d="M17.19 59.49C19.46 58.81 21.69 57.85 23.97 57.13C29.04 55.53 34.72 54.44 40.03 55.06C42.84 55.38 45.62 56.10 48.22 57.20C56.39 60.66 63.88 67.10 73.34 65.89C76.38 65.50 79.07 64.39 81.43 62.43C82.80 61.29 85.45 58.52 85.49 56.74C83.65 57.29 81.88 58.64 79.92 59.26C74.37 61.03 69.19 59.13 64.66 55.86C67.54 55.62 69.91 54.25 71.09 51.51C71.81 49.82 71.85 47.92 71.23 46.21C68.63 39.02 57.71 40.76 57.39 48.34C57.34 49.54 57.64 50.49 58.01 51.61C55.26 50.22 52.59 49.15 49.51 48.78C48.18 48.62 46.89 48.70 45.57 48.63C50.99 42.80 56.50 36.42 65.04 35.92C68.79 35.70 72.66 36.57 76.25 37.57C77.91 38.03 79.56 38.55 81.20 39.07C81.86 39.27 83.14 39.82 83.79 39.81C84.21 39.81 84.15 39.75 84.47 39.61C84.47 39.42 84.57 39.31 84.52 39.07C84.45 38.70 84.01 38.17 83.78 37.85C81.89 35.24 78.85 32.87 76.04 31.33C72.43 29.37 68.64 28.20 64.56 27.75C49.69 26.11 39.73 36.48 30.16 46.12C25.82 50.49 21.21 54.85 17.19 59.49Z M14.33 65.04C15.72 66.89 19.36 68.74 21.46 69.80C36.80 77.51 57.95 76.21 73.40 69.34C70.79 69.52 68.34 69.65 65.74 69.17C58.61 67.83 52.96 63.19 46.34 60.64C39.14 57.87 31.77 58.10 24.48 60.36C21.81 61.19 19.21 62.27 16.74 63.56C15.91 64.00 15.01 64.41 14.33 65.04Z"></path>
           </svg>
         </span>
         <span>SwimSight</span>
@@ -66,14 +81,25 @@
           你访问的页面当前不可用，请返回首页或打开支持页面。
         </p>
       </div>
+      <div class="lang-content" data-lang="zh-hant">
+        <p class="eyebrow">404</p>
+        <h1>找不到頁面</h1>
+        <p class="hero-copy">
+          你要造訪的頁面目前無法使用，請返回首頁或前往技術支援頁面。
+        </p>
+      </div>
       <div class="nav">
         <div class="lang-content" data-lang="en">
-          <a class="primary" href="./index.html">Home</a>
-          <a href="./support.html">Support</a>
+          <a class="primary" href="/index.html">Home</a>
+          <a href="/support.html">Support</a>
         </div>
         <div class="lang-content" data-lang="zh">
-          <a class="primary" href="./index.html">首页</a>
-          <a href="./support.html">技术支持</a>
+          <a class="primary" href="/index.html">首页</a>
+          <a href="/support.html">技术支持</a>
+        </div>
+        <div class="lang-content" data-lang="zh-hant">
+          <a class="primary" href="/zh-hant/">返回首頁</a>
+          <a href="/zh-hant/support.html">技術支援</a>
         </div>
       </div>
       <div class="notice">
@@ -82,6 +108,9 @@
         </div>
         <div class="lang-content" data-lang="zh">
           <strong>提示：</strong>可以使用右上角语言切换按钮更改显示语言。
+        </div>
+        <div class="lang-content" data-lang="zh-hant">
+          <strong>提示：</strong>可使用右上角語言切換按鈕更改顯示語言。
         </div>
       </div>
     </section>
