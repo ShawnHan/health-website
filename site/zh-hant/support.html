@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技術支援 — SwimSight</title>
+<meta name="description" content="SwimSight 技術支援：聯絡信箱與常見問題。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="zh-Hans" href="../support.html">
+<link rel="alternate" hreflang="zh-Hant" href="support.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+  :root{
+    --ink:#1C2B22;--green:#5B9B78;--green-d:#3E7D5B;--green-deep:#2C5C42;
+    --green-soft:#E8F1EC;--paper:#FBFCFB;--mute:#6E7E74;--line:rgba(28,43,34,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.7;}
+  h1,h2,h3{font-family:'Sora','Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;}
+
+  .top{background:linear-gradient(135deg,#2C5C42,#3E7D5B);color:#fff;padding:54px 7vw 46px;}
+  .top-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px;}
+  .top .home{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:rgba(255,255,255,.95);font-family:'Sora';font-weight:700;font-size:18px;}
+  .top .home svg{width:34px;height:34px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.22));}
+  .top .lang-switch{
+    font-family:'Sora','Noto Sans SC','Noto Sans TC',sans-serif;font-size:13px;font-weight:600;
+    color:rgba(255,255,255,.92);text-decoration:none;padding:6px 14px;border-radius:20px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);transition:.25s;
+  }
+  .top .lang-switch:hover{background:rgba(255,255,255,.24);color:#fff;}
+  .top h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:12px;}
+  .top .meta{font-size:14px;color:rgba(255,255,255,.75);}
+
+  .wrap{max-width:780px;margin:0 auto;padding:56px 7vw 80px;}
+
+  h2{font-size:22px;font-weight:700;margin:42px 0 18px;color:var(--ink);display:flex;align-items:center;gap:12px;}
+  h2:first-child{margin-top:0;}
+  h2 .num{font-family:'Sora';font-size:14px;font-weight:700;color:#fff;background:var(--green);width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  p{font-size:15.5px;color:#3a4a40;margin-bottom:14px;}
+  a{color:var(--green-d);}
+
+  /* 聯絡卡片 */
+  .contact-card{background:var(--green-soft);border-radius:18px;padding:28px 28px;margin-bottom:8px;}
+  .contact-card .label{font-family:'Sora','Noto Sans TC',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--green-deep);margin-bottom:10px;}
+  .contact-card .email{font-family:'Sora','Noto Sans TC',sans-serif;font-size:clamp(19px,3vw,24px);font-weight:700;word-break:break-all;}
+  .contact-card .email a{color:var(--green-deep);text-decoration:none;}
+  .contact-card .email a:hover{text-decoration:underline;}
+  .contact-card .note{font-size:14px;color:var(--mute);margin:12px 0 0;}
+
+  ul.tips{margin:0 0 16px;padding-left:4px;list-style:none;}
+  ul.tips li{font-size:15px;color:#3a4a40;padding:7px 0 7px 26px;position:relative;line-height:1.65;}
+  ul.tips li::before{content:'';position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--green);}
+
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;gap:14px;}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;transition:.3s;}
+  .faq[open]{box-shadow:0 8px 24px rgba(44,92,66,.08);border-color:transparent;}
+  .faq summary{font-family:'Sora','Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--ink);padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+';font-size:22px;color:var(--green);font-weight:400;transition:.3s;flex-shrink:0;}
+  .faq[open] summary::after{transform:rotate(45deg);}
+  .faq p{font-size:14.5px;line-height:1.75;color:var(--mute);padding:0 0 20px;margin:0;}
+
+  .foot{margin-top:50px;padding-top:30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);}
+  .foot a{margin-right:18px;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-bar">
+    <a href="index.html" class="home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ss-bg" cx="52%" cy="46%" r="68%"><stop offset="0%" stop-color="#21476C"/><stop offset="55%" stop-color="#153558"/><stop offset="100%" stop-color="#0C2645"/></radialGradient><linearGradient id="ss-fg" x1="0" y1="27%" x2="0" y2="76%"><stop offset="0%" stop-color="#BCE0F2"/><stop offset="52%" stop-color="#96C7E0"/><stop offset="100%" stop-color="#76AFD1"/></linearGradient></defs><rect width="100" height="100" rx="22.5" fill="url(#ss-bg)"/><path fill="url(#ss-fg)" d="M17.19 59.49C19.46 58.81 21.69 57.85 23.97 57.13C29.04 55.53 34.72 54.44 40.03 55.06C42.84 55.38 45.62 56.10 48.22 57.20C56.39 60.66 63.88 67.10 73.34 65.89C76.38 65.50 79.07 64.39 81.43 62.43C82.80 61.29 85.45 58.52 85.49 56.74C83.65 57.29 81.88 58.64 79.92 59.26C74.37 61.03 69.19 59.13 64.66 55.86C67.54 55.62 69.91 54.25 71.09 51.51C71.81 49.82 71.85 47.92 71.23 46.21C68.63 39.02 57.71 40.76 57.39 48.34C57.34 49.54 57.64 50.49 58.01 51.61C55.26 50.22 52.59 49.15 49.51 48.78C48.18 48.62 46.89 48.70 45.57 48.63C50.99 42.80 56.50 36.42 65.04 35.92C68.79 35.70 72.66 36.57 76.25 37.57C77.91 38.03 79.56 38.55 81.20 39.07C81.86 39.27 83.14 39.82 83.79 39.81C84.21 39.81 84.15 39.75 84.47 39.61C84.47 39.42 84.57 39.31 84.52 39.07C84.45 38.70 84.01 38.17 83.78 37.85C81.89 35.24 78.85 32.87 76.04 31.33C72.43 29.37 68.64 28.20 64.56 27.75C49.69 26.11 39.73 36.48 30.16 46.12C25.82 50.49 21.21 54.85 17.19 59.49Z M14.33 65.04C15.72 66.89 19.36 68.74 21.46 69.80C36.80 77.51 57.95 76.21 73.40 69.34C70.79 69.52 68.34 69.65 65.74 69.17C58.61 67.83 52.96 63.19 46.34 60.64C39.14 57.87 31.77 58.10 24.48 60.36C21.81 61.19 19.21 62.27 16.74 63.56C15.91 64.00 15.01 64.41 14.33 65.04Z"/><rect x="0.75" y="0.75" width="98.5" height="98.5" rx="21.75" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.5"/></svg>
+      SwimSight
+    </a>
+    <a href="../support.html" class="lang-switch" lang="zh-CN" aria-label="切换到简体中文">简体中文</a>
+  </div>
+  <h1>技術支援</h1>
+  <div class="meta">適用於 SwimSight iOS 與 watchOS App</div>
+</div>
+
+<div class="wrap">
+  <h2><span class="num">1</span>聯絡我們</h2>
+  <div class="contact-card">
+    <div class="label">支援信箱</div>
+    <div class="email"><a href="mailto:swimsight.app@outlook.com">swimsight.app@outlook.com</a></div>
+    <p class="note">我們通常會在 3 個工作天內回覆。</p>
+  </div>
+  <p>來信時建議附上以下資訊，以便我們更快釐清問題：</p>
+  <ul class="tips">
+    <li>裝置型號（如 iPhone 15 Pro、Apple Watch Series 9）</li>
+    <li>iOS／watchOS 系統版本</li>
+    <li>SwimSight App 版本號碼</li>
+    <li>問題的簡要描述，以及截圖或螢幕錄影（如有）</li>
+  </ul>
+
+  <h2><span class="num">2</span>常見問題</h2>
+  <div class="faq-list">
+    <details class="faq"><summary>為什麼看不到我的游泳紀錄？</summary><p>請確認已為 SwimSight 開啟健康（HealthKit）讀取權限：打開「健康」App › 分享 › App 與服務 › SwimSight，開啟相關資料的讀取權限；並確認你的游泳訓練紀錄已存在於「健康」App 中。</p></details>
+    <details class="faq"><summary>為什麼我的配速和 Apple「體能訓練」裡不一樣？</summary><p>SwimSight 顯示「淨配速」——自動識別並扣除組間休息時間，只計算你真正在游的那段。這是預期設計，通常更貼近你的真實游泳強度。詳情頁中會同時顯示淨配速與含休息配速，方便對照。</p></details>
+    <details class="faq"><summary>我的資料會上傳到伺服器嗎？</summary><p>不會。所有資料的讀取、計算與提醒產生皆在你的 iPhone 與 Apple Watch 本機完成，我們不收集、不上傳你的健康資料，也沒有任何第三方分析或廣告 SDK。詳見<a href="privacy.html">隱私權政策</a>。</p></details>
+    <details class="faq"><summary>不同泳姿的配速會被混在一起算嗎？</summary><p>不會。自由式、蛙式、仰式、蝶式的配速與 SWOLF 各自獨立統計，不同池長（25m／50m）也嚴格分列，避免不可比較的數據被平均。</p></details>
+    <details class="faq"><summary>免費版和進階版的差別是什麼？</summary><p>每一次訓練的客觀數據（距離、配速、SWOLF、分段、心率區間）完全免費。跨訓練的對比、長期趨勢、強度分位與深度解讀則由進階版解鎖。</p></details>
+    <details class="faq"><summary>如何訂閱、取消訂閱或申請退款？</summary><p>訂閱透過 Apple App Store 處理，可選月訂、年訂（含 7 天免費試用）或終身買斷。取消訂閱請在 iPhone「設定 › Apple ID › 訂閱項目」中管理；退款請透過 Apple 官方頁面 <a href="https://reportaproblem.apple.com" target="_blank" rel="noreferrer">reportaproblem.apple.com</a> 申請。我們不儲存你的付款資訊。</p></details>
+    <details class="faq"><summary>遇到數據異常怎麼辦？</summary><p>App 會自動標註物理上不可能的異常分段（如比世界紀錄還快的異常數據）並排除於成績與紀錄之外。若你認為某筆數據遭到誤判，或有其他疑問，歡迎來信聯絡我們。</p></details>
+    <details class="faq"><summary>如何撤銷健康資料授權或刪除資料？</summary><p>你可以隨時在「設定 › 健康 › 資料取用與裝置」中撤銷 SwimSight 的讀取權限；刪除 App 即會移除其本機分析資料，「健康」App 中的原始紀錄不受影響。</p></details>
+  </div>
+
+  <div class="foot">
+    © 2026 SwimSight · <a href="index.html">首頁</a><a href="privacy.html">隱私權政策</a><a href="mailto:swimsight.app@outlook.com">聯絡我們</a><a href="../support.html" lang="zh-CN">简体中文</a>
+  </div>
+</div>
+
+</body>
+</html>

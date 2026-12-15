@@ -6,12 +6,15 @@ SwimSight is a swimming app for pool swimmers, built around two themes: **swim p
 
 ## Structure
 
-- `site/`: static files deployed by Cloudflare Pages
-- `site/index.html`: marketing URL — landing page with FAQ (`#faq`) and a support anchor (`#support`)
-- `site/support.html`: support URL
-- `site/privacy.html`: privacy policy URL
-- `site/styles.css`: design tokens (green primary + swimming-blue accent) and all layout styles
-- `site/script.js`: language toggle (EN/中文) and scroll-reveal
+- `site/`: static files deployed by Cloudflare Pages / Workers
+- `site/index.html`: Simplified Chinese marketing URL — landing page with FAQ (`#support`)
+- `site/support.html`: Simplified Chinese support URL
+- `site/privacy.html`: Simplified Chinese privacy policy URL
+- `site/zh-hant/index.html`: Traditional Chinese (`zh-Hant`) marketing URL
+- `site/zh-hant/support.html`: Traditional Chinese (`zh-Hant`) support URL
+- `site/zh-hant/privacy.html`: Traditional Chinese (`zh-Hant`) privacy policy URL
+- `site/zh-hant/404.html`: Traditional Chinese 404 page for `/zh-hant/*`
+- `site/styles.css` & `site/script.js`: styles and language toggle (`en` / `zh` / `zh-hant`) for root `404.html`
 
 ## Deploy With Cloudflare Pages
 
@@ -34,6 +37,11 @@ The privacy policy is a template — verify every statement against the app's ac
 
 App Store Connect mapping:
 
-- Marketing URL: `/`
-- Support URL: `/support.html` (or the homepage `#support` anchor)
-- Privacy Policy URL: `/privacy.html`
+- **Simplified Chinese (`zh-Hans`)**:
+  - Marketing URL: `/`
+  - Support URL: `/support.html` (or the homepage `#support` anchor)
+  - Privacy Policy URL: `/privacy.html`
+- **Traditional Chinese (`zh-Hant`)**:
+  - Marketing URL: `/zh-hant/`
+  - Support URL: `/zh-hant/support.html` (or `/zh-hant/#support`)
+  - Privacy Policy URL: `/zh-hant/privacy.html`

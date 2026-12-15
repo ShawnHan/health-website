@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwimSight — 看見你的游泳進步</title>
+<meta name="description" content="專為泳池泳者打造。用扣除休息的淨配速還原真實強度，結合運動恢復分析，清楚看見你的游泳進步。所有分析皆在你的裝置上完成。">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="zh-Hans" href="../index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+  :root{
+    --ink:#1C2B22;
+    --green:#5B9B78;
+    --green-d:#3E7D5B;
+    --green-deep:#2C5C42;
+    --green-soft:#E8F1EC;
+    --green-tint:#F2F7F4;
+    --blue:#3DA5E8;        /* 游泳數據強調色 */
+    --blue-l:#5FB8EE;
+    --aqua:#7FD4E8;
+    --paper:#FBFCFB;       /* 偏白背景 */
+    --paper2:#F4F8F5;
+    --cream:#EFEDE6;
+    --mute:#6E7E74;
+    --line:rgba(28,43,34,0.08);
+    --gold:#E0A53C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Sora','Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;}
+
+  @keyframes wave{0%{background-position:0 0;}100%{background-position:1200px 0;}}
+  @keyframes floatup{0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+  @keyframes shimmer{0%,100%{opacity:.5;}50%{opacity:1;}}
+  @keyframes ringdraw{0%{stroke-dashoffset:283;}100%{stroke-dashoffset:70;}}
+
+  .reveal{opacity:0;animation:floatup .9s cubic-bezier(.2,.7,.2,1) forwards;}
+  .d1{animation-delay:.1s;}.d2{animation-delay:.25s;}.d3{animation-delay:.4s;}.d4{animation-delay:.55s;}.d5{animation-delay:.7s;}
+
+  /* ===== App Icon Logo ===== */
+  .brand-icon{display:inline-block;filter:drop-shadow(0 4px 10px rgba(12,38,69,.18));}
+
+  /* ===== HERO(淺色) ===== */
+  .hero{
+    position:relative;
+    min-height:96vh;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(91,155,120,0.12), transparent 40%),
+      radial-gradient(circle at 10% 90%, rgba(61,165,232,0.08), transparent 45%),
+      linear-gradient(180deg,#FBFCFB 0%,#F2F7F4 100%);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  nav{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:24px 7vw;gap:12px;}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:700;font-size:20px;letter-spacing:.3px;color:var(--ink);}
+  .logo .brand-icon{width:38px;height:38px;flex-shrink:0;}
+  .nav-actions{display:flex;align-items:center;gap:12px;}
+  .lang-switch{
+    font-family:'Sora','Noto Sans SC','Noto Sans TC',sans-serif;font-size:13px;font-weight:600;
+    padding:8px 15px;border-radius:30px;border:1px solid rgba(28,43,34,0.12);
+    background:rgba(255,255,255,0.72);color:var(--ink);text-decoration:none;transition:.25s;
+  }
+  .lang-switch:hover{background:#fff;border-color:rgba(91,155,120,0.45);color:var(--green-d);transform:translateY(-1px);}
+  .nav-cta{
+    font-family:'Sora','Noto Sans TC',sans-serif;font-size:14px;font-weight:600;padding:10px 22px;border-radius:30px;
+    background:var(--green);color:#fff;text-decoration:none;transition:.3s;
+    box-shadow:0 6px 18px rgba(91,155,120,.3);
+  }
+  .nav-cta:hover{background:var(--green-d);transform:translateY(-2px);}
+  .hero-body{position:relative;z-index:5;flex:1;display:flex;align-items:center;padding:30px 7vw 70px;gap:5vw;flex-wrap:wrap;}
+  .hero-text{flex:1;min-width:320px;max-width:620px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-family:'Sora','Noto Sans TC',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;
+    color:var(--green-d);padding:7px 16px;background:var(--green-soft);border-radius:30px;margin-bottom:28px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:shimmer 2s infinite;}
+  h1.hero-title{font-size:clamp(40px,6vw,74px);font-weight:800;line-height:1.06;letter-spacing:-1.5px;margin-bottom:26px;color:var(--ink);}
+  h1.hero-title .grad{background:linear-gradient(110deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{font-size:clamp(16px,2vw,19px);line-height:1.7;color:var(--mute);max-width:520px;margin-bottom:38px;}
+  .hero-btns{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+  .btn-store{display:inline-flex;line-height:0;text-decoration:none;filter:drop-shadow(0 10px 24px rgba(28,43,34,.16));transition:.3s;}
+  .btn-store:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 32px rgba(28,43,34,.24));}
+  .btn-store img{display:block;width:190px;max-width:100%;height:auto;}
+  .hero-note{font-size:13px;color:var(--mute);line-height:1.5;}
+
+  /* 手機:iPhone 17 Pro 外框 + 真實截圖 */
+  .hero-visual{flex:1;min-width:300px;display:flex;justify-content:center;position:relative;}
+  .iphone{
+    position:relative;width:300px;padding:10px;border-radius:56px;
+    background:linear-gradient(150deg,#44494b 0%,#23272a 18%,#15181a 50%,#22262a 82%,#3e4345 100%);
+    box-shadow:0 38px 84px rgba(44,92,66,.22),0 10px 24px rgba(28,43,34,.16),
+               inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.5);
+  }
+  /* 側邊按鍵 */
+  .iphone::before,.iphone::after{content:"";position:absolute;background:#1b1e20;border-radius:3px;}
+  .iphone::before{left:-3px;top:152px;width:3px;height:84px;}   /* 音量/靜音 */
+  .iphone::after{right:-3px;top:176px;width:3px;height:62px;}    /* 電源 */
+  .iphone-screen{position:relative;border-radius:46px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #050606;line-height:0;}
+  .iphone-screen img{display:block;width:100%;height:auto;}
+  /* 動態島 */
+  .iphone-island{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:33%;height:25px;background:#000;border-radius:14px;z-index:3;}
+
+  /* SECTION */
+  section{padding:100px 7vw;}
+  .sec-head{max-width:720px;margin:0 auto 64px;text-align:center;}
+  .sec-tag{font-family:'Sora','Noto Sans TC',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--green-d);margin-bottom:16px;}
+  .sec-title{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.16;letter-spacing:-1px;color:var(--ink);}
+  .sec-desc{font-size:17px;color:var(--mute);margin-top:20px;line-height:1.7;}
+
+  /* 雙主題 */
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1080px;margin:0 auto;}
+  .theme-card{border-radius:26px;padding:42px 36px;position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;}
+  .theme-perf{background:linear-gradient(155deg,#EAF4FB,#D9ECF9);}
+  .theme-rec{background:linear-gradient(155deg,#E8F1EC,#D6E8DD);}
+  .theme-card .ticon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;}
+  .theme-perf .ticon{background:rgba(61,165,232,.16);}
+  .theme-rec .ticon{background:rgba(91,155,120,.18);}
+  .theme-card .ticon svg{width:27px;height:27px;}
+  .theme-card h3{font-size:25px;font-weight:700;margin-bottom:13px;color:var(--ink);}
+  .theme-card p{font-size:15px;line-height:1.7;color:var(--mute);margin-bottom:20px;}
+  .theme-tags{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;}
+  .theme-perf .theme-tags span{font-size:13px;padding:6px 13px;border-radius:20px;background:rgba(61,165,232,.12);color:#2C6A9E;}
+  .theme-rec .theme-tags span{font-size:13px;padding:6px 13px;border-radius:20px;background:rgba(91,155,120,.15);color:var(--green-deep);}
+
+  /* 核心差異(淺色卡) */
+  .diff-bg{background:var(--paper2);}
+  .diffs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1080px;margin:0 auto;}
+  .diff{background:#fff;padding:36px 32px;border-radius:22px;border:1px solid var(--line);transition:.35s;}
+  .diff:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(44,92,66,.1);border-color:transparent;}
+  .diff-n{font-family:'Sora';font-size:14px;font-weight:700;color:var(--green);margin-bottom:16px;}
+  .diff h4{font-size:21px;font-weight:700;margin-bottom:11px;color:var(--ink);}
+  .diff p{font-size:14.5px;line-height:1.7;color:var(--mute);}
+  .diff .hl{color:var(--green-d);font-weight:600;}
+
+  /* 功能 */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px;margin:0 auto;}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:.35s;}
+  .feat:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(44,92,66,.1);border-color:transparent;}
+  .feat .fi{width:46px;height:46px;border-radius:13px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .feat .fi svg{width:24px;height:24px;stroke:var(--green-d);}
+  .feat h4{font-size:18px;font-weight:700;margin-bottom:9px;color:var(--ink);}
+  .feat p{font-size:14px;color:var(--mute);line-height:1.65;}
+
+  /* 隱私 */
+  .privacy{background:linear-gradient(135deg,#2C5C42,#3E7D5B);color:#fff;text-align:center;border-radius:30px;max-width:1080px;margin:0 auto;padding:60px 40px;}
+  .privacy .plock{width:62px;height:62px;border-radius:19px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+  .privacy .plock svg{width:30px;height:30px;}
+  .privacy h3{font-size:29px;font-weight:800;margin-bottom:16px;letter-spacing:-.5px;}
+  .privacy p{font-size:16px;line-height:1.75;color:rgba(255,255,255,.8);max-width:600px;margin:0 auto;}
+
+  /* FINAL */
+  .final{background:linear-gradient(165deg,#3E7D5B,#5B9B78 70%,#6FA98A);color:#fff;text-align:center;position:relative;overflow:hidden;}
+  .final h2{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-1px;margin-bottom:22px;position:relative;z-index:2;}
+  .final p{font-size:18px;color:rgba(255,255,255,.82);margin-bottom:38px;position:relative;z-index:2;}
+  .waves{position:absolute;bottom:0;left:0;width:100%;height:150px;opacity:.35;}
+  .waves svg{width:200%;height:100%;animation:wave 18s linear infinite;}
+  footer{padding:38px 7vw;background:var(--ink);color:rgba(255,255,255,.45);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  footer a{color:rgba(255,255,255,.65);text-decoration:none;margin-left:22px;}
+  footer a:first-child{margin-left:0;}
+
+  /* FAQ */
+  .faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;transition:.3s;}
+  .faq[open]{box-shadow:0 8px 24px rgba(44,92,66,.08);border-color:transparent;}
+  .faq summary{font-family:'Sora','Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--ink);padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+';font-size:22px;color:var(--green);font-weight:400;transition:.3s;flex-shrink:0;}
+  .faq[open] summary::after{transform:rotate(45deg);}
+  .faq p{font-size:14.5px;line-height:1.75;color:var(--mute);padding:0 0 20px;}
+
+  @media(max-width:860px){
+    .themes,.diffs,.feat-grid{grid-template-columns:1fr;}
+    .hero-body{flex-direction:column;padding-top:10px;}
+    .hero-visual{margin-top:24px;}
+    section{padding:66px 6vw;}
+  }
+  @media(max-width:480px){
+    nav{padding:20px 6vw;}
+    .nav-actions{gap:8px;}
+    .lang-switch{padding:7px 12px;font-size:12.5px;}
+    .nav-cta{padding:9px 16px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <nav class="reveal d1">
+    <div class="logo">
+      <svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="ss-bg" cx="52%" cy="46%" r="68%">
+            <stop offset="0%" stop-color="#21476C"/>
+            <stop offset="55%" stop-color="#153558"/>
+            <stop offset="100%" stop-color="#0C2645"/>
+          </radialGradient>
+          <linearGradient id="ss-fg" x1="0" y1="27%" x2="0" y2="76%">
+            <stop offset="0%" stop-color="#BCE0F2"/>
+            <stop offset="52%" stop-color="#96C7E0"/>
+            <stop offset="100%" stop-color="#76AFD1"/>
+          </linearGradient>
+        </defs>
+        <rect width="100" height="100" rx="22.5" fill="url(#ss-bg)"/>
+        <path fill="url(#ss-fg)" d="M17.19 59.49C19.46 58.81 21.69 57.85 23.97 57.13C29.04 55.53 34.72 54.44 40.03 55.06C42.84 55.38 45.62 56.10 48.22 57.20C56.39 60.66 63.88 67.10 73.34 65.89C76.38 65.50 79.07 64.39 81.43 62.43C82.80 61.29 85.45 58.52 85.49 56.74C83.65 57.29 81.88 58.64 79.92 59.26C74.37 61.03 69.19 59.13 64.66 55.86C67.54 55.62 69.91 54.25 71.09 51.51C71.81 49.82 71.85 47.92 71.23 46.21C68.63 39.02 57.71 40.76 57.39 48.34C57.34 49.54 57.64 50.49 58.01 51.61C55.26 50.22 52.59 49.15 49.51 48.78C48.18 48.62 46.89 48.70 45.57 48.63C50.99 42.80 56.50 36.42 65.04 35.92C68.79 35.70 72.66 36.57 76.25 37.57C77.91 38.03 79.56 38.55 81.20 39.07C81.86 39.27 83.14 39.82 83.79 39.81C84.21 39.81 84.15 39.75 84.47 39.61C84.47 39.42 84.57 39.31 84.52 39.07C84.45 38.70 84.01 38.17 83.78 37.85C81.89 35.24 78.85 32.87 76.04 31.33C72.43 29.37 68.64 28.20 64.56 27.75C49.69 26.11 39.73 36.48 30.16 46.12C25.82 50.49 21.21 54.85 17.19 59.49Z M14.33 65.04C15.72 66.89 19.36 68.74 21.46 69.80C36.80 77.51 57.95 76.21 73.40 69.34C70.79 69.52 68.34 69.65 65.74 69.17C58.61 67.83 52.96 63.19 46.34 60.64C39.14 57.87 31.77 58.10 24.48 60.36C21.81 61.19 19.21 62.27 16.74 63.56C15.91 64.00 15.01 64.41 14.33 65.04Z"/>
+      </svg>
+      SwimSight
+    </div>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../index.html" lang="zh-CN" aria-label="切换到简体中文" title="切换到简体中文">简体</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/swimsight-%E6%B8%B8%E6%B3%B3%E8%A1%A8%E7%8E%B0%E4%B8%8E%E6%81%A2%E5%A4%8D/id6785397012">免費下載</a>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-text">
+      <span class="eyebrow reveal d2"><span class="dot"></span>游泳表現 · 運動恢復</span>
+      <h1 class="hero-title reveal d2">看見你的<br><span class="grad">游泳進步</span></h1>
+      <p class="hero-sub reveal d3">專為泳池泳者打造。用扣除休息的淨配速還原真實強度，把每一次訓練與過去的自己對比，清楚看見——你正在變快。所有分析皆在你的裝置上完成。</p>
+      <div class="hero-btns reveal d4">
+        <a class="btn-store" href="https://apps.apple.com/us/app/swimsight-%E6%B8%B8%E6%B3%B3%E8%A1%A8%E7%8E%B0%E4%B8%8E%E6%81%A2%E5%A4%8D/id6785397012" aria-label="在 App Store 下載">
+          <img src="../app-store-badge.svg" alt="Download on the App Store">
+        </a>
+        <span class="hero-note">iPhone · Apple Watch<br>需 iOS 18 或以上版本</span>
+      </div>
+    </div>
+
+    <!-- 手機:iPhone 17 Pro 外框 + 真實截圖 -->
+    <div class="hero-visual reveal d4">
+      <div class="iphone">
+        <div class="iphone-screen">
+          <img src="hero-shot.png" alt="SwimSight 單次游泳訓練詳情：總距離、淨配速、訓練結構與心率區間">
+          <span class="iphone-island"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 雙主題 ============ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-tag reveal">兩大主題</div>
+    <h2 class="sec-title reveal">表現為主線，恢復為支撐</h2>
+    <p class="sec-desc reveal">游泳是為了變快，身體是變快的本錢。兩條線一起看，訓練才有據可依。</p>
+  </div>
+  <div class="themes">
+    <div class="theme-card theme-perf reveal d1">
+      <span class="ticon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 3 8-9" stroke="#3DA5E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6v5h-5" stroke="#3DA5E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>游泳表現</h3>
+      <p>配速、SWOLF、距離的每一點變化都看得見。和過去的自己比，和你的個人最佳比——清楚知道，你正在進步。</p>
+      <div class="theme-tags"><span>淨配速</span><span>SWOLF</span><span>分泳姿</span><span>個人最佳</span><span>進步趨勢</span></div>
+    </div>
+    <div class="theme-card theme-rec reveal d2">
+      <span class="ticon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C7 17 3 13.5 3 9a4.5 4.5 0 018-2.8A4.5 4.5 0 0121 9c0 4.5-4 8-9 12z" stroke="#5B9B78" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <h3>運動恢復</h3>
+      <p>結合 HRV、睡眠、訓練負荷，告訴你今天該不該練、該練多少。讓每一次進步，都建立在科學恢復之上。</p>
+      <div class="theme-tags"><span>運動準備度</span><span>HRV</span><span>睡眠</span><span>負荷與恢復</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心差異 ============ -->
+<section class="diff-bg">
+  <div class="sec-head">
+    <div class="sec-tag reveal">為什麼不一樣</div>
+    <h2 class="sec-title reveal">Apple Watch 給你數據，<br>我們讓數據說話</h2>
+  </div>
+  <div class="diffs">
+    <div class="diff reveal d1"><div class="diff-n">01</div><h4>懂間歇的淨配速</h4><p>自動識別組間休息並切分，還原<span class="hl">扣除休息的真實配速</span>。間歇訓練再也不會被一段休息拉低整體數據——這正是原生紀錄最令人困擾的地方。</p></div>
+    <div class="diff reveal d2"><div class="diff-n">02</div><h4>看見進步，而不只是記錄</h4><p>每一次訓練都與你的<span class="hl">歷史與個人最佳</span>對比。不是孤立的一堆數字，而是回答那個最重要的問題：我變快了嗎？</p></div>
+    <div class="diff reveal d3"><div class="diff-n">03</div><h4>分泳姿，不混算</h4><p>自由式、蛙式、仰式、蝶式的配速與效率<span class="hl">各自統計</span>，不同池長嚴格分列。每一種泳姿的進步都看得一清二楚。</p></div>
+    <div class="diff reveal d4"><div class="diff-n">04</div><h4>替你把關數據</h4><p>自動識別<span class="hl">物理上不可能的異常分段</span>（例如比世界紀錄還快的異常數據），清楚標註、不計入你的成績與紀錄。誠實，是可信的前提。</p></div>
+  </div>
+</section>
+
+<!-- ============ 功能 ============ -->
+<section>
+  <div class="sec-head">
+    <div class="sec-tag reveal">完整體驗</div>
+    <h2 class="sec-title reveal">從每一次下水，到每一段進步</h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat reveal d1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l5-5 4 3 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>趨勢與進步</h4><p>配速、SWOLF、距離的長期趨勢，泳姿分佈，本月對比上月，一眼看清節奏。</p></div>
+    <div class="feat reveal d1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></span><h4>單次訓練詳情</h4><p>核心指標、心率區間、分段淨配速、各泳姿配速分位、訓練後身體反應，完整呈現。</p></div>
+    <div class="feat reveal d1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></span><h4>月度總結</h4><p>本月游泳量、活躍日曆、配速分佈、個人最佳，一張卡片回顧整月。</p></div>
+    <div class="feat reveal d2"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 16l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>個人最佳 PB</h4><p>依池長、泳姿分別追蹤你的最佳配速，破紀錄即時祝賀。</p></div>
+    <div class="feat reveal d2"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12a8 8 0 0116 0" stroke-linecap="round"/><path d="M12 4v8l4 2" stroke-linecap="round"/></svg></span><h4>Apple Watch 與錶面</h4><p>抬腕即看運動準備度、最近游泳、本週距離；錶面複雜功能隨時提醒。</p></div>
+    <div class="feat reveal d2"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke-linejoin="round"/></svg></span><h4>本機智慧提醒</h4><p>破紀錄祝賀、訓練回饋、趨勢預警，全部在裝置本機產生，絕不上傳。</p></div>
+  </div>
+</section>
+
+<!-- ============ 隱私 ============ -->
+<section>
+  <div class="privacy reveal">
+    <span class="plock"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="#fff" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#fff" stroke-width="2"/></svg></span>
+    <h3>你的資料，留在你的裝置</h3>
+    <p>健康資料的讀取、分析與提醒產生，全部在你的 iPhone 與 Apple Watch 本機完成，不上傳伺服器。訂閱透過 Apple StoreKit 處理，我們不儲存你的付款資訊。</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="support">
+  <div class="sec-head">
+    <div class="sec-tag reveal">常見問題</div>
+    <h2 class="sec-title reveal">你可能想知道</h2>
+  </div>
+  <div style="max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+    <details class="faq reveal d1"><summary>為什麼我的配速看起來和 Apple「體能訓練」裡不一樣？</summary><p>我們採用「淨配速」——自動識別並扣除組間休息時間，只計算你真正在游的那段。因此同一次訓練，我們的配速通常比含休息配速更能反映你的真實強度。詳情頁中會同時顯示淨配速與含休息配速，方便對照。</p></details>
+    <details class="faq reveal d1"><summary>為什麼需要健康（HealthKit）權限？</summary><p>App 透過 HealthKit 讀取你的游泳訓練紀錄、心率、HRV、睡眠等資料，用於產生配速、SWOLF、恢復等分析。這些讀取需要你的授權，且可隨時在系統「設定 › 健康」中撤銷。</p></details>
+    <details class="faq reveal d2"><summary>我的資料會上傳到伺服器嗎？</summary><p>不會。所有資料的讀取、計算與提醒產生皆在你的 iPhone 與 Apple Watch 本機完成，我們不收集、不上傳你的健康資料，也沒有任何第三方分析或廣告 SDK。</p></details>
+    <details class="faq reveal d2"><summary>不同泳姿的配速會被混在一起算嗎？</summary><p>不會。自由式、蛙式、仰式、蝶式的配速與 SWOLF 各自獨立統計，不同池長（25m／50m）也嚴格分列，避免不可比較的數據被平均。</p></details>
+    <details class="faq reveal d3"><summary>免費版和進階版的差別是什麼？</summary><p>每一次訓練的客觀數據（距離、配速、SWOLF、分段、心率區間）完全免費。跨訓練的對比、長期趨勢、強度分位與深度解讀則由進階版解鎖。</p></details>
+    <details class="faq reveal d3"><summary>如何訂閱與取消訂閱？</summary><p>訂閱透過 Apple StoreKit 處理，可選月訂、年訂（含 7 天免費試用）或終身買斷。取消訂閱可在 iPhone「設定 › Apple ID › 訂閱項目」中管理，我們不儲存你的付款資訊。</p></details>
+    <details class="faq reveal d4"><summary>Apple Watch 上能看什麼？</summary><p>抬腕可查看運動準備度、最近一次游泳（含分泳姿淨配速）、本週游泳量與負荷恢復；也可將運動準備度、距上次游泳、本週游泳次數加入錶面複雜功能。</p></details>
+    <details class="faq reveal d4"><summary>遇到數據異常或問題怎麼辦？</summary><p>App 會自動標註物理上不可能的異常分段（如比世界紀錄還快的異常數據）並排除於成績之外。若仍有疑問，歡迎來信聯絡 <a href="mailto:swimsight.app@outlook.com" style="color:var(--green-d);">swimsight.app@outlook.com</a>。</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final" id="download">
+  <h2 class="reveal">下一次下水，<br>帶上一雙更懂你的眼睛</h2>
+  <p class="reveal d1">免費下載，立刻看見你的游泳進步。</p>
+  <div class="reveal d2" style="position:relative;z-index:2;display:flex;justify-content:center;">
+    <a class="btn-store" href="https://apps.apple.com/us/app/swimsight-%E6%B8%B8%E6%B3%B3%E8%A1%A8%E7%8E%B0%E4%B8%8E%E6%81%A2%E5%A4%8D/id6785397012" aria-label="在 App Store 下載">
+      <img src="../app-store-badge.svg" alt="Download on the App Store">
+    </a>
+  </div>
+  <div class="waves"><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path d="M0,75 C300,25 600,125 900,75 C1200,25 1500,125 1800,75 C2100,25 2400,125 2400,75 V150 H0 Z" fill="rgba(255,255,255,.12)"/></svg></div>
+</section>
+
+<footer>
+  <span>© 2026 SwimSight · 游泳表現與運動恢復</span>
+  <span><a href="privacy.html">隱私權政策</a><a href="support.html">技術支援</a><a href="mailto:swimsight.app@outlook.com">聯絡我們</a><a href="../index.html" lang="zh-CN">简体中文</a></span>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.animationPlayState='running';io.unobserve(e.target);}})},{threshold:.15});
+  document.querySelectorAll('section .reveal').forEach(el=>{el.style.animationPlayState='paused';io.observe(el);});
+</script>
+
+</body>
+</html>
